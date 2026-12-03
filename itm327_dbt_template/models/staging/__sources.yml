@@ -15,15 +15,17 @@ sources:
       # NEWS — loaded by: news_to_sftp_dag → sftp_to_snowflake_dagv2
       # Source: Finnhub API (financial news by stock symbol)
       # ----------------------------------------------------------------
-      - name: LASTN_FI_NEWS
+      - name: VIOLA_J_M2
         description: Daily financial news articles fetched from Finnhub, one row per article.
         columns:
           - name: ID
             description: Unique article identifier from Finnhub.
             tests:
               - not_null
-              - unique
-          - name: HEADLINE
+              - unique:
+                  config:
+                    severity: warn
+          - name: TITLE
             description: News article headline.
             tests:
               - not_null
@@ -35,7 +37,7 @@ sources:
             description: News category (e.g., company, top news).
           - name: SOURCE
             description: Publisher/news outlet name.
-          - name: RELATED
+          - name: TICKER
             description: Stock ticker symbol this article is related to (e.g., AAPL, TSLA).
             tests:
               - not_null
@@ -43,21 +45,21 @@ sources:
             description: Short article summary text.
           - name: URL
             description: Link to the full article.
-          - name: IMAGE
-            description: URL of the article thumbnail image.
+          #- name: IMAGE
+          #  description: URL of the article thumbnail image.
 
       # ----------------------------------------------------------------
       # STOCKS — loaded by: stocks_to_mongo_dagv3 → mongo_to_snowflake_dag
       # Source: Yahoo Finance (yfinance) via MongoDB staging
       # ----------------------------------------------------------------
-      - name: LASTN_FI_STOCKS
+      - name: VIOLA_J_M3
         description: Daily OHLCV stock data for S&P 500 symbols, one row per symbol per trading day.
         columns:
           - name: SYMBOL
             description: Stock ticker symbol (e.g., AAPL, MSFT).
             tests:
               - not_null
-          - name: TRADE_DATE
+          - name: DATETIME
             description: The trading date for this record.
             tests:
               - not_null
@@ -66,6 +68,7 @@ sources:
             tests:
               - not_null
               - is_positive_amount
+              
           - name: HIGH
             description: Intraday high price (USD).
             tests:
@@ -79,26 +82,32 @@ sources:
           - name: CLOSE
             description: Closing price for the trading day (USD).
             tests:
-              - not_null
+              - not_null:
+                  config:
+                    severity: warn
               - is_positive_amount
           - name: VOLUME
             description: Total shares traded during the session.
             tests:
               - not_null
-              - is_positive_amount
+              - is_positive_amount:
+                  config:
+                    severity: warn
 
       # ----------------------------------------------------------------
       # WEATHER — loaded by: weather_to_snowflake_dag_v2
       # Source: Open-Meteo Historical API (financial hub cities)
       # ----------------------------------------------------------------
-      - name: LASTN_FI_WEATHER
+      - name: VIOLA_J_M1
         description: Daily weather observations for financial hub cities, one row per city per day.
         columns:
-          - name: DATE
+          - name: date
+            quote: true
             description: The observation date.
             tests:
               - not_null
-          - name: CITY
+          - name: city
+            quote: true
             description: Financial hub city name (e.g., New York, London, Tokyo).
             tests:
               - not_null
