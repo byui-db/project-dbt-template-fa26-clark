@@ -1,0 +1,8 @@
+SELECT symbol, trade_date, COUNT(*)
+FROM STAGING.RAW_STOCKS
+GROUP BY symbol, trade_date
+HAVING COUNT(*) > 1;
+
+SELECT DISTINCT symbol
+FROM STAGING.RAW_STOCKS
+WHERE symbol != UPPER(symbol);
