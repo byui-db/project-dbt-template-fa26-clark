@@ -1,5 +1,5 @@
 
-  create or replace   view PROJECT_DB.STAGING.raw_stocks_VIOLA_J
+  create or replace   view PROJECT_DB.MODELED.raw_stocks_VIOLA_J
   
    as (
     -- TODO: Update the source table name to match your prefix (e.g., SMITHJ_STOCKS)

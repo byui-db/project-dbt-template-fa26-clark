@@ -2,7 +2,7 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.dim_date_VIOLA_J
+        create or replace transient table PROJECT_DB.MODELED.dim_date_VIOLA_J
          as
         (-- ============================================================
 -- dim_date
@@ -26,9 +26,10 @@
 
 WITH date_spine AS (
     SELECT
-        DATEADD(DAY, SEQ4(), '2023-01-01'::DATE) AS DATE_KEY  -- TODO: update start date
+        DATEADD(DAY, ROW_NUMBER() OVER (ORDER BY SEQ4()) - 1, '2026-01-01'::DATE) AS DATE_KEY  -- TODO: update start date
     FROM TABLE(GENERATOR(ROWCOUNT => 365 * 5))                 -- TODO: update years to cover your data
 )
+-- I wanted to keep the 365 * 5 for adaptability later on
 
 SELECT
     DATE_KEY,

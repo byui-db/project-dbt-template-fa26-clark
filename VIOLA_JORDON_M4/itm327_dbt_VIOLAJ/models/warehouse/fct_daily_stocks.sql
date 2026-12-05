@@ -36,4 +36,5 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select SYMBOL, TRADE_DATE,OPEN, HIGH, LOW, CLOSE, VOLUME, DAILY_DIFFERENCE AS DAILY_RANGE, CLOSING_DIFFERENCE AS DAILY_CHANGE, ROUND(CLOSING_DIFFERENCE / NULLIF(OPEN,0) * 100,4) AS PCT_CHANGE,CLOSE_MISSING AS NULL_FLAG, CASE WHEN CLOSING_DIFFERENCE > 0 THEN 'UP' WHEN CLOSING_DIFFERENCE < 0 THEN 'DOWN' WHEN CLOSING_DIFFERENCE = 0 THEN 'FLAT' ELSE NULL END AS DIRECTION
+FROM {{ref('raw_stocks') }}

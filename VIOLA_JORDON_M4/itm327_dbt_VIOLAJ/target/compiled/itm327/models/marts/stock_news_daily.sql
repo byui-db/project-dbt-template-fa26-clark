@@ -2,8 +2,8 @@
 -- stock_news_daily
 -- DA Mart: daily stock performance enriched with news coverage
 -- Grain: SYMBOL + TRADE_DATE
--- Sources: PROJECT_DB.STAGING.fct_daily_stocks_VIOLA_J, PROJECT_DB.STAGING.dim_news_VIOLA_J,
---          PROJECT_DB.STAGING.dim_symbols_VIOLA_J, PROJECT_DB.STAGING.dim_date_VIOLA_J
+-- Sources: PROJECT_DB.MODELED.fct_daily_stocks_VIOLA_J, PROJECT_DB.MODELED.dim_news_VIOLA_J,
+--          PROJECT_DB.MODELED.dim_symbols_VIOLA_J, PROJECT_DB.MODELED.dim_date_VIOLA_J
 -- Client: Data Analyst — queried in SQL and BI tools
 -- ============================================================
 --

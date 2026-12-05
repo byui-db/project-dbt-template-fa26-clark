@@ -2,13 +2,13 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.fct_daily_stocks_VIOLA_J
+        create or replace transient table PROJECT_DB.MODELED.fct_daily_stocks_VIOLA_J
          as
         (-- ============================================================
 -- fct_daily_stocks
 -- Fact table: one row per stock symbol per trading day
 -- Grain: SYMBOL + TRADE_DATE
--- Source: PROJECT_DB.STAGING.raw_stocks_VIOLA_J
+-- Source: PROJECT_DB.MODELED.raw_stocks_VIOLA_J
 -- ============================================================
 --
 -- This is the central price fact table of your data warehouse.
@@ -42,7 +42,8 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select SYMBOL, TRADE_DATE,OPEN, HIGH, LOW, CLOSE, VOLUME, DAILY_DIFFERENCE AS DAILY_RANGE, CLOSING_DIFFERENCE AS DAILY_CHANGE, ROUND(CLOSING_DIFFERENCE / NULLIF(OPEN,0) * 100,4) AS PCT_CHANGE,CLOSE_MISSING AS NULL_FLAG, CASE WHEN CLOSING_DIFFERENCE > 0 THEN 'UP' WHEN CLOSING_DIFFERENCE < 0 THEN 'DOWN' WHEN CLOSING_DIFFERENCE = 0 THEN 'FLAT' ELSE NULL END AS DIRECTION
+FROM PROJECT_DB.MODELED.raw_stocks_VIOLA_J
         );
       
   

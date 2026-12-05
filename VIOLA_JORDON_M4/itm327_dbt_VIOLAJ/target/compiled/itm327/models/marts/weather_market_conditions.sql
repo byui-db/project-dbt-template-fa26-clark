@@ -3,8 +3,8 @@
 -- DA Mart: daily weather at financial hub cities alongside
 --          broad market performance
 -- Grain: CITY + DATE
--- Sources: PROJECT_DB.STAGING.fct_daily_weather_VIOLA_J, PROJECT_DB.STAGING.dim_weather_cities_VIOLA_J,
---          PROJECT_DB.STAGING.fct_daily_stocks_VIOLA_J, PROJECT_DB.STAGING.dim_date_VIOLA_J
+-- Sources: PROJECT_DB.MODELED.fct_daily_weather_VIOLA_J, PROJECT_DB.MODELED.dim_weather_cities_VIOLA_J,
+--          PROJECT_DB.MODELED.fct_daily_stocks_VIOLA_J, PROJECT_DB.MODELED.dim_date_VIOLA_J
 -- Client: Data Analyst — exploring weather vs market correlations
 -- ============================================================
 --

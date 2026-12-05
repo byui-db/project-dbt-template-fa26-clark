@@ -6,3 +6,54 @@ HAVING COUNT(*) > 1;
 SELECT DISTINCT symbol
 FROM STAGING.RAW_STOCKS
 WHERE symbol != UPPER(symbol);
+
+
+SELECT MIN("date"::DATE) AS earliest_date,
+       MAX("date"::DATE) AS latest_date
+FROM PROJECT_DB.RAW.VIOLA_J_M1;
+
+SELECT MIN(DATETIME::DATE) AS earliest_date,
+       MAX(DATETIME::DATE) AS latest_date
+FROM PROJECT_DB.RAW.VIOLA_J_M2;
+
+
+SELECT MIN(DATETIME::DATE) AS earliest_date,
+       MAX(DATETIME::DATE) AS latest_date
+FROM PROJECT_DB.RAW.VIOLA_J_M3;
+
+
+SELECT
+    MIN(DATE_KEY) AS first_date,
+    MAX(DATE_KEY) AS last_date,
+    COUNT(*) AS row_count,
+    COUNT(DISTINCT DATE_KEY) AS unique_dates,
+    DATEDIFF(DAY, MIN(DATE_KEY), MAX(DATE_KEY)) + 1 AS days_in_range
+FROM PROJECT_DB.STAGING.DIM_DATE_VIOLA_J;
+
+SELECT
+    COUNT(*) AS row_count,
+    COUNT(DISTINCT SYMBOL) AS unique_tickers
+FROM PROJECT_DB.STAGING.DIM_SYMBOLS_VIOLA_J;
+
+
+SELECT COUNT(*) AS row_count,
+       COUNT(DISTINCT CITY) AS unique_cities
+FROM PROJECT_DB.STAGING.DIM_WEATHER_CITIES_VIOLA_J;
+
+SELECT
+    COUNT(*) AS row_count,
+    COUNT(DISTINCT ID) AS unique_articles,
+    COUNT(*) - COUNT(SYMBOL) AS missing_symbols,
+    COUNT(*) - COUNT(DATE_KEY) AS missing_dates
+FROM PROJECT_DB.STAGING.DIM_NEWS_VIOLA_J;
+
+
+SELECT
+    COUNT(*) AS row_count,
+    COUNT(DISTINCT SYMBOL || '|' || TRADE_DATE) AS unique_stock_days
+FROM PROJECT_DB.STAGING.FCT_DAILY_STOCKS_VIOLA_J;
+
+SELECT
+    COUNT(*) AS row_count,
+    COUNT(DISTINCT CITY || '|' || DATE) AS unique_city_days
+FROM PROJECT_DB.STAGING.FCT_DAILY_WEATHER_VIOLA_J;

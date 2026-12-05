@@ -2,7 +2,7 @@
 -- dim_news
 -- Dimension table: one row per news article
 -- Grain: ID (unique article identifier)
--- Source: PROJECT_DB.STAGING.raw_news_VIOLA_J
+-- Source: PROJECT_DB.MODELED.raw_news_VIOLA_J
 -- ============================================================
 --
 -- News articles are dimension data — they are rich with descriptive
@@ -48,4 +48,5 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select ID, UPPER(TRIM(TICKER)) AS SYMBOL, NEWS_DATE AS DATE_KEY, DATE_TIME::TIMESTAMP AS PUBLISHED_AT, HEADLINE, CATEGORY, SOURCE, SUMMARY, URL
+FROM PROJECT_DB.MODELED.raw_news_VIOLA_J

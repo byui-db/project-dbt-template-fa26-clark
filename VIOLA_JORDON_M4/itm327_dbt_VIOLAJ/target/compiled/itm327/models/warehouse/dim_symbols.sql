@@ -2,7 +2,7 @@
 -- dim_symbols
 -- Dimension table: one row per unique stock symbol
 -- Grain: SYMBOL
--- Source: PROJECT_DB.STAGING.raw_stocks_VIOLA_J
+-- Source: PROJECT_DB.MODELED.raw_stocks_VIOLA_J
 -- ============================================================
 --
 -- Contains descriptive attributes about each ticker derived from
@@ -46,4 +46,6 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select SYMBOL, MIN(TRADE_DATE) AS FIRST_SEEN_DATE, MAX(TRADE_DATE) AS LAST_SEEN_DATE, COUNT(*) AS TOTAL_TRADING_DAYS, MAX(HIGH) AS ALL_TIME_HIGH , MIN(LOW) AS ALL_TIME_LOW, AVG(CLOSE) AS AVG_CLOSE_PRICE,AVG(VOLUME) AS AVG_DAILY_VOLUME
+FROM PROJECT_DB.MODELED.raw_stocks_VIOLA_J
+GROUP BY SYMBOL

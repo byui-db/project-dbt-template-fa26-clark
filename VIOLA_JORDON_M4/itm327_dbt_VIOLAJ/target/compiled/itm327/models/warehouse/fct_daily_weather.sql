@@ -2,7 +2,7 @@
 -- fct_daily_weather
 -- Fact table: one row per city per observation day
 -- Grain: CITY + DATE
--- Source: PROJECT_DB.STAGING.raw_weather_VIOLA_J
+-- Source: PROJECT_DB.MODELED.raw_weather_VIOLA_J
 -- ============================================================
 --
 -- Accepts cleaned weather readings from staging into the warehouse
@@ -28,4 +28,5 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select WEATHER_DATE AS DATE, CITY, MAX_TEMP_C AS MAX_TEMP, MIN_TEMP_C AS MIN_TEMP, PRECIPITATION AS PRECIP, MAX_WIND_KMH AS MAX_WIND, MAX_GUST_KMH, WIND_DIFFERENCE_KMH AS GUST_ABOVE_WIND_KMH, SUN_TIME_C AS SUN_TIME_HOURS
+FROM PROJECT_DB.MODELED.raw_weather_VIOLA_J

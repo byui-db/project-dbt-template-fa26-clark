@@ -10,7 +10,7 @@ select
 
 
 select ID
-from PROJECT_DB.STAGING.raw_news_VIOLA_J
+from PROJECT_DB.MODELED.raw_news_VIOLA_J
 where ID is null
 
 

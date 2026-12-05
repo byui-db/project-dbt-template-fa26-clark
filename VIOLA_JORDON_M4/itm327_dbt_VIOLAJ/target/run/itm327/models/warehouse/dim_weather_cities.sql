@@ -2,13 +2,13 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.dim_weather_cities_VIOLA_J
+        create or replace transient table PROJECT_DB.MODELED.dim_weather_cities_VIOLA_J
          as
         (-- ============================================================
 -- dim_weather_cities
 -- Dimension table: one row per financial hub city
 -- Grain: CITY
--- Source: PROJECT_DB.STAGING.raw_weather_VIOLA_J
+-- Source: PROJECT_DB.MODELED.raw_weather_VIOLA_J
 -- ============================================================
 --
 -- Contains climatological statistics for each city tracked by
@@ -50,7 +50,9 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select city, MIN(WEATHER_DATE) AS FIRST_OBSERVATION_DATE, MAX(WEATHER_DATE) AS LAST_OBSERVATION_DATE, count(*) AS TOTAL_OBSERVATION_DAYS, ROUND(AVG(MAX_TEMP_C), 2) AS AVG_MAX_TEMP, ROUND(AVG(MIN_TEMP_C),2) AS AVG_MIN_TEMP, ROUND(AVG(PRECIPITATION), 2) AS AVG_DAILY_PRECIP, ROUND(AVG(MAX_WIND_KMH), 2) AS AVG_MAX_WIND, MAX(MAX_TEMP_C) AS HOTTEST_DAY_TEMP, MIN(MIN_TEMP_C) AS COLDEST_DAY_TEMP, MAX(PRECIPITATION) AS WETTEST_DAY_PRECIP
+FROM PROJECT_DB.MODELED.raw_weather_VIOLA_J
+GROUP BY city
         );
       
   
