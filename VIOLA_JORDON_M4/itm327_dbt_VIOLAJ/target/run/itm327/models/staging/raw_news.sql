@@ -1,0 +1,27 @@
+
+  create or replace   view PROJECT_DB.MODELED.raw_news_VIOLA_J
+  
+   as (
+    -- TODO: Update the source table name to match your prefix (e.g., SMITHJ_NEWS)
+select DATETIME AS DATE_TIME, 
+DATETIME :: DATE AS NEWS_DATE,
+"ID"::VARCHAR AS ID,
+UPPER(TRIM(CATEGORY)) AS CATEGORY,
+UPPER(TRIM(SOURCE)) AS SOURCE,
+TRIM(TICKER) AS TICKER,
+TITLE AS HEADLINE,
+SUMMARY,
+URL
+
+
+
+
+
+from PROJECT_DB.RAW.VIOLA_J_M2 
+WHERE "ID" IS NOT NULL
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY "ID"
+    ORDER BY DATETIME DESC
+) = 1
+  );
+

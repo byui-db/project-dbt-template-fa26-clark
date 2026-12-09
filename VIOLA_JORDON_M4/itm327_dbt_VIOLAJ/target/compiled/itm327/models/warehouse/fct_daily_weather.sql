@@ -1,0 +1,32 @@
+-- ============================================================
+-- fct_daily_weather
+-- Fact table: one row per city per observation day
+-- Grain: CITY + DATE
+-- Source: PROJECT_DB.MODELED.raw_weather_VIOLA_J
+-- ============================================================
+--
+-- Accepts cleaned weather readings from staging into the warehouse
+-- layer. This is the simplest fact table in the project — it is
+-- largely a pass-through from staging with the grain explicitly
+-- defined. Marts that need weather data must reference this table
+-- via ref(), never reach back to raw_weather directly.
+--
+-- COLUMNS TO BUILD:
+--
+--   Keys:
+--     DATE, CITY
+--
+--   Weather measurements (from raw_weather):
+--     MAX_TEMP, MIN_TEMP, PRECIP, MAX_WIND
+--
+-- HINT:
+--   Unlike fct_daily_stocks, this fact table does not require a JOIN
+--   or aggregation. Focus on selecting and naming your columns clearly.
+--   If your weather pipeline adds new columns (e.g., humidity, UV index)
+--   add them here so marts inherit them automatically.
+--
+-- ============================================================
+
+-- TODO: Write your SELECT statement below
+select WEATHER_DATE AS DATE, CITY, MAX_TEMP_C AS MAX_TEMP, MIN_TEMP_C AS MIN_TEMP, PRECIPITATION AS PRECIP, MAX_WIND_KMH AS MAX_WIND, MAX_GUST_KMH, WIND_DIFFERENCE_KMH AS GUST_ABOVE_WIND_KMH, SUN_TIME_C AS SUN_TIME_HOURS
+FROM PROJECT_DB.MODELED.raw_weather_VIOLA_J

@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: raw_news
+    columns:
+      - name: ID
+        data_tests:
+          - not_null
+          - unique
+
+  - name: raw_stocks
+    data_tests:
+      - unique:
+          column_name: "SYMBOL || '|' || TRADE_DATE"
+    columns:
+      - name: SYMBOL
+        data_tests:
+          - not_null
+      - name: TRADE_DATE
+        data_tests:
+          - not_null
+
+  - name: raw_weather
+    data_tests:
+      - unique:
+          column_name: "CITY || '|' || WEATHER_DATE"
+    columns:
+      - name: CITY
+        data_tests:
+          - not_null
+      - name: WEATHER_DATE
+        data_tests:
+          - not_null
