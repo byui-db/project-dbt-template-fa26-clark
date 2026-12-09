@@ -1,0 +1,24 @@
+version: 2
+
+
+
+version: 2
+
+models:
+  - name: stock_news_daily
+    columns:
+      - name: SYMBOL
+        data_tests:
+          - not_null
+
+      - name: TRADE_DATE
+        data_tests:
+          - not_null
+
+      - name: NEWS_ARTICLE_COUNT
+        data_tests:
+          - not_null
+
+    data_tests:
+      - unique:
+          column_name: "SYMBOL || '|' || TRADE_DATE"
