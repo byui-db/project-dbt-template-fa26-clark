@@ -77,13 +77,46 @@ from snowflake.snowpark.functions import sum as sum_, when, lit
 
 
 def model(dbt, session):
+    stocks_df = dbt.ref("fct_daily_stocks")
+
+    stock_summary = stocks_df.groupBy("SYMBOL").agg(
+    min_(col("TRADE_DATE")).alias("FIRST_TRADE_DATE"),
+    max_(col("TRADE_DATE")).alias("LAST_TRADE_DATE"),
+    max_(col("HIGH")).alias("PERIOD_HIGH"),
+    avg(col("VOLUME")).alias("AVG_DAILY_VOLUME"),
+    sum_(col("VOLUME")).alias("TOTAL_VOLUME"),
+    min_(col("LOW")).alias("PERIOD_LOW"),
+    count(lit(1)).alias("TRADING_DAYS"),
+    avg(col("CLOSE")).alias("AVG_CLOSE"),
+    avg(col("DAILY_RANGE")).alias("AVG_DAILY_RANGE"),
+    stddev(col("PCT_CHANGE")).alias("RETURN_VOLATILITY"),
+    sum_(when(col("DAILY_CHANGE") > 0, lit(1)).otherwise(lit(0))).alias("UP_DAYS"),
+    sum_(when(col("DAILY_CHANGE") < 0, lit(1)).otherwise(lit(0))).alias("DOWN_DAYS"),
+    avg(col("PCT_CHANGE")).alias("AVG_DAILY_RETURN_PCT")
+    
+    )
+
+    news_table = dbt.ref("dim_news").table_name
+
+    sentiment_by_symbol = session.sql(f"""
+        WITH headlines_by_symbol AS ( SELECT SYMBOL, 
+        LISTAGG(HEADLINE, ' | ') WITHIN GROUP ( 
+    ORDER BY PUBLISHED_AT DESC, ID 
+    ) AS HEADLINES
+    FROM {news_table}
+    WHERE NULLIF(TRIM(HEADLINE), '') IS NOT NULL
+    GROUP BY SYMBOL
+    )
+    SELECT SYMBOL, SNOWFLAKE.CORTEX.SENTIMENT(LEFT(HEADLINES,400)) AS SENTIMENT_SCORE 
+        FROM headlines_by_symbol""")
+
+    return stock_summary.join(sentiment_by_symbol, on="SYMBOL", how="left")
     # TODO: Reference your warehouse models via dbt.ref()
     # TODO: Compute derived columns before aggregation
     # TODO: Aggregate per symbol using .groupBy().agg()
     # TODO: Join Cortex sentiment scores via session.sql()
     # TODO: Return the final Snowpark DataFrame
     # Placeholder so the template compiles; REPLACE this return with your own DataFrame.
-    return session.sql("select 1 as placeholder")
 
 
 # This part is user provided model code
@@ -92,7 +125,7 @@ def model(dbt, session):
 # this part is dbt logic for get ref work, do not modify
 
 def ref(*args, **kwargs):
-    refs = {}
+    refs = {"dim_news": "PROJECT_DB.MODELED.dim_news_VIOLA_J", "fct_daily_stocks": "PROJECT_DB.MODELED.fct_daily_stocks_VIOLA_J"}
     key = '.'.join(args)
     version = kwargs.get("v") or kwargs.get("version")
     if version:
